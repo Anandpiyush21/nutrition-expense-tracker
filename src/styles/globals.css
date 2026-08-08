@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+/*
+  Theme strategy: dark is the default look (color-scheme: dark on :root).
+  ThemeProvider toggles data-theme="light" | "dark" on <html>; when absent,
+  the app follows prefers-color-scheme, defaulting to dark on no-preference.
+  This mirrors the artifact/dark-first token pattern: define dark as the bare
+  :root palette, then override for explicit light / system-light.
+*/
+
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+:root {
+  color-scheme: dark;
+
+  /* surfaces */
+  --color-bg: #0b0f14;
+  --color-bg-elevated: #12171f;
+  --color-surface: #161c26;
+  --color-surface-hover: #1c2330;
+  --color-border: #262e3b;
+  --color-border-subtle: #1b212c;
+
+  /* text */
+  --color-text: #eef1f6;
+  --color-text-muted: #9aa5b4;
+  --color-text-faint: #66707f;
+
+  /* brand / accent */
+  --color-accent: #7c5cff;
+  --color-accent-hover: #8f72ff;
+  --color-accent-fg: #ffffff;
+  --color-accent-soft: rgb(124 92 255 / 0.14);
+
+  /* semantic */
+  --color-success: #34d399;
+  --color-warning: #fbbf24;
+  --color-danger: #f87171;
+  --color-info: #60a5fa;
+
+  /* macro colors (used consistently across dashboard/analytics charts) */
+  --color-protein: #7c5cff;
+  --color-carbs: #f0b429;
+  --color-fat: #f87171;
+  --color-fiber: #34d399;
+
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.24), 0 8px 24px -8px rgb(0 0 0 / 0.45);
+  --shadow-raised: 0 2px 8px rgb(0 0 0 / 0.3), 0 16px 40px -12px rgb(0 0 0 / 0.55);
+  --radius-card: 1rem;
+  --radius-control: 0.625rem;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+
+    --color-bg: #f7f8fa;
+    --color-bg-elevated: #ffffff;
+    --color-surface: #ffffff;
+    --color-surface-hover: #f1f3f6;
+    --color-border: #e5e8ee;
+    --color-border-subtle: #edeff3;
+
+    --color-text: #10131a;
+    --color-text-muted: #5b6472;
+    --color-text-faint: #8994a3;
+
+    --color-accent: #6d4bff;
+    --color-accent-hover: #5d3aef;
+    --color-accent-fg: #ffffff;
+    --color-accent-soft: rgb(109 75 255 / 0.1);
+
+    --shadow-soft: 0 1px 2px rgb(16 19 26 / 0.04), 0 8px 24px -10px rgb(16 19 26 / 0.12);
+    --shadow-raised: 0 2px 8px rgb(16 19 26 / 0.06), 0 16px 40px -14px rgb(16 19 26 / 0.18);
+  }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --color-bg: #f7f8fa;
+  --color-bg-elevated: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-hover: #f1f3f6;
+  --color-border: #e5e8ee;
+  --color-border-subtle: #edeff3;
+
+  --color-text: #10131a;
+  --color-text-muted: #5b6472;
+  --color-text-faint: #8994a3;
+
+  --color-accent: #6d4bff;
+  --color-accent-hover: #5d3aef;
+  --color-accent-fg: #ffffff;
+  --color-accent-soft: rgb(109 75 255 / 0.1);
+
+  --shadow-soft: 0 1px 2px rgb(16 19 26 / 0.04), 0 8px 24px -10px rgb(16 19 26 / 0.12);
+  --shadow-raised: 0 2px 8px rgb(16 19 26 / 0.06), 0 16px 40px -14px rgb(16 19 26 / 0.18);
+}
+
+@theme inline {
+  --color-bg: var(--color-bg);
+  --color-bg-elevated: var(--color-bg-elevated);
+  --color-surface: var(--color-surface);
+  --color-surface-hover: var(--color-surface-hover);
+  --color-border: var(--color-border);
+  --color-border-subtle: var(--color-border-subtle);
+  --color-text: var(--color-text);
+  --color-text-muted: var(--color-text-muted);
+  --color-text-faint: var(--color-text-faint);
+  --color-accent: var(--color-accent);
+  --color-accent-hover: var(--color-accent-hover);
+  --color-accent-fg: var(--color-accent-fg);
+  --color-accent-soft: var(--color-accent-soft);
+  --color-success: var(--color-success);
+  --color-warning: var(--color-warning);
+  --color-danger: var(--color-danger);
+  --color-info: var(--color-info);
+  --color-protein: var(--color-protein);
+  --color-carbs: var(--color-carbs);
+  --color-fat: var(--color-fat);
+  --color-fiber: var(--color-fiber);
+  --font-sans: "Inter var", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+html {
+  font-family: var(--font-sans);
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+::selection {
+  background: var(--color-accent-soft);
+}
+
+/* Hide scrollbars on horizontally-scrollable chip rows / quick-add strips while keeping them scrollable */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Radix overlay/content animations, driven off data-state so we don't need an extra Tailwind plugin */
+@keyframes overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes overlay-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes dialog-in {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.96); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes dialog-out {
+  from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  to { opacity: 0; transform: translate(-50%, -50%) scale(0.96); }
+}
+@keyframes sheet-in {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes sheet-out {
+  from { transform: translateY(0); }
+  to { transform: translateY(100%); }
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes toast-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.radix-overlay { animation: overlay-in 0.15s ease-out; }
+.radix-overlay[data-state="closed"] { animation: overlay-out 0.15s ease-in; }
+
+.radix-dialog-content { animation: dialog-in 0.15s ease-out; }
+.radix-dialog-content[data-state="closed"] { animation: dialog-out 0.15s ease-in; }
+
+.radix-sheet-content { animation: sheet-in 0.22s cubic-bezier(0.32, 0.72, 0, 1); }
+.radix-sheet-content[data-state="closed"] { animation: sheet-out 0.18s ease-in; }
+
+.radix-toast { animation: toast-in 0.18s ease-out; }
+.radix-toast[data-state="closed"] { animation: toast-out 0.15s ease-in; }

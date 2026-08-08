@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Nutrition & Expense Tracker</title>
+    <!--
+      GitHub Pages has no server-side rewrite rules — a direct link or
+      refresh on a client-side route (e.g. /nutrition-expense-tracker/foods)
+      would 404 without this. This is the standard workaround (see
+      https://github.com/rafgraph/spa-github-pages): encode the intended
+      path into a query string and redirect to the app root, where a small
+      script in index.html restores it via history.replaceState before
+      React Router mounts.
+    -->
+    <script>
+      var basePath = '/nutrition-expense-tracker/';
+      var path = location.pathname.slice(basePath.length) + location.search + location.hash;
+      location.replace(basePath + '?redirect=' + encodeURIComponent(path));
+    </script>
+  </head>
+  <body></body>
+</html>

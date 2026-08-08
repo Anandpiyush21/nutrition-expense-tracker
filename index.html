@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0f14" />
+    <meta name="description" content="Track nutrition, food expenses, and eating habits — an open-source PWA." />
+    <title>Nutrition & Expense Tracker</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // Counterpart to public/404.html's GitHub Pages SPA-routing workaround:
+      // restore the real path (encoded as ?redirect=) before React Router
+      // mounts, so a deep link or refresh lands on the right page instead
+      // of always the dashboard.
+      (function () {
+        var params = new URLSearchParams(location.search);
+        var redirect = params.get('redirect');
+        if (redirect) {
+          var basePath = location.pathname; // already at the app root here
+          history.replaceState(null, '', basePath + redirect);
+        }
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
