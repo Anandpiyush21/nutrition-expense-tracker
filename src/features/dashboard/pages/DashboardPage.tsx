@@ -3,6 +3,7 @@ import { Flame, Beef, Wheat, Droplet, Wallet, UtensilsCrossed, Trophy, Plus } fr
 import { useDashboardData } from '../hooks/useDashboardData'
 import { WeeklyCaloriesChart } from '../components/WeeklyCaloriesChart'
 import { MealTimeline } from '../components/MealTimeline'
+import { ImportMealsCard } from '@/features/settings/components/ImportMealsCard'
 import { StatCard } from '@/components/ui/StatCard'
 import { ProgressRing, ProgressBar } from '@/components/ui/ProgressBar'
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card'
@@ -51,6 +52,8 @@ export function DashboardPage() {
           </Link>
         </Button>
       </div>
+
+      <ImportMealsCard collapsible defaultOpen={false} />
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <StatCard

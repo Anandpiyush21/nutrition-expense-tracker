@@ -2,7 +2,6 @@ import { useRef, useState } from 'react'
 import { Download, Upload, Trash2, ShieldAlert } from 'lucide-react'
 import { useExportData, useImportData, useResetAllData } from '../hooks/useDataTransfer'
 import { downloadExportPayload, readFileAsJson, validateExportPayload, type ImportValidationResult } from '../services/dataTransferService'
-import { ImportMealsCard } from '../components/ImportMealsCard'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog'
@@ -71,8 +70,6 @@ export function DataPage() {
           </Button>
         </CardContent>
       </Card>
-
-      <ImportMealsCard />
 
       <Card>
         <CardHeader>
